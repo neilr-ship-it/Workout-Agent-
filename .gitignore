@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+trainpilot.db
+.env
+
+# Web frontend
+web/node_modules/
+web/.next/
+web/.env.local

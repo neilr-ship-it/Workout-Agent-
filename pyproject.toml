@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trainpilot"
+version = "0.1.0"
+description = "Training + Schedule + Weather Intelligence Agent"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "typer>=0.12.0",
+  "SQLAlchemy>=2.0.0",
+  "pydantic>=2.8.0",
+  "pydantic-settings>=2.3.0",
+  "fastapi>=0.115.0",
+  "uvicorn>=0.30.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+trainpilot = "trainpilot.cli:app"
+trainpilot-api = "trainpilot.api.server:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["trainpilot*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

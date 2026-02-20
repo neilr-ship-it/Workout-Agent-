@@ -1,0 +1,50 @@
+services:
+  - type: web
+    name: trainpilot-api
+    runtime: python
+    plan: starter
+    buildCommand: pip install -e '.[dev]'
+    startCommand: trainpilot-api
+    envVars:
+      - key: TRAINPILOT_ENVIRONMENT
+        value: production
+      - key: TRAINPILOT_DATABASE_URL
+        fromDatabase:
+          name: trainpilot-db
+          property: connectionString
+      - key: TRAINPILOT_WEB_PASSWORD
+        sync: false
+      - key: TRAINPILOT_WEB_SESSION_SECRET
+        generateValue: true
+      - key: TRAINPILOT_CRON_TOKEN
+        generateValue: true
+      - key: TRAINPILOT_GOOGLE_CLIENT_ID
+        sync: false
+      - key: TRAINPILOT_GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: TRAINPILOT_GOOGLE_REDIRECT_URI
+        sync: false
+      - key: TRAINPILOT_STRAVA_CLIENT_ID
+        sync: false
+      - key: TRAINPILOT_STRAVA_CLIENT_SECRET
+        sync: false
+      - key: TRAINPILOT_STRAVA_REDIRECT_URI
+        sync: false
+
+  - type: cron
+    name: trainpilot-daily-refresh
+    runtime: python
+    schedule: "30 14 * * *"
+    buildCommand: pip install -e '.[dev]'
+    startCommand: >-
+      curl -sS -X POST "$TRAINPILOT_API_URL/api/refresh-all?day=today"
+      -H "X-TrainPilot-Cron-Token: $TRAINPILOT_CRON_TOKEN"
+    envVars:
+      - key: TRAINPILOT_API_URL
+        sync: false
+      - key: TRAINPILOT_CRON_TOKEN
+        sync: false
+
+databases:
+  - name: trainpilot-db
+    plan: starter
